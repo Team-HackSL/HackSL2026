@@ -127,7 +127,7 @@ const PARTNERS = [
   },
   {
     name: "AIESEC Sri Lanka",
-    logo: "https://www.aiesec.lk/_next/image?url=%2Fimages%2Fnavigation%2Faiesec-logo-blue.png&w=256&q=75&dpl=dpl_Ejp5TWV4HAZvJUM7UzVeDbBaDCt7",
+    logo: "/partners/aiesec.png",
     alt: "AIESEC Sri Lanka",
     fallback: undefined,
   },
