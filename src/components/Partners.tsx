@@ -136,7 +136,6 @@ const PARTNERS = [
     logo: "/partners/moraspirit.png",
     alt: "MoraSpirit",
     fallback: undefined,
-    removeWhiteBg: true,
   },
   {
     name: "LEO",
