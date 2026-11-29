@@ -14,7 +14,7 @@ import {
 
 const defaultFilters: FilterState = {
   location: [],
-  status: [],
+  status: ["open", "upcoming"],
   length: [],
   tags: [],
 };
