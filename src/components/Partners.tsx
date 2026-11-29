@@ -131,6 +131,18 @@ const PARTNERS = [
     alt: "AIESEC Sri Lanka",
     fallback: undefined,
   },
+  {
+    name: "MoraSpirit",
+    logo: "/partners/moraspirit.jpg",
+    alt: "MoraSpirit",
+    fallback: undefined,
+  },
+  {
+    name: "LEO",
+    logo: "/partners/leo.png",
+    alt: "LEO",
+    fallback: undefined,
+  },
 ];
 
 function PartnerLogo({
