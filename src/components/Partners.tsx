@@ -133,7 +133,7 @@ const PARTNERS = [
   },
   {
     name: "MoraSpirit",
-    logo: "/partners/moraspirit.jpg",
+    logo: "/partners/moraspirit.png",
     alt: "MoraSpirit",
     fallback: undefined,
   },
