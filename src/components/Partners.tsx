@@ -136,6 +136,7 @@ const PARTNERS = [
     logo: "/partners/moraspirit.png",
     alt: "MoraSpirit",
     fallback: undefined,
+    removeWhiteBg: true,
   },
   {
     name: "LEO",
@@ -197,7 +198,7 @@ function PartnerLogo({
         height={104}
         className={`h-16 w-48 object-contain transition-all duration-200 opacity-100 group-hover:scale-[1.03] ${partner.removeWhiteBg ? "mix-blend-multiply" : ""}`}
         onError={handleError}
-        unoptimized={src.startsWith("http")}
+        unoptimized={src.startsWith("http") || partner.name === "MoraSpirit"}
       />
     </div>
   );
