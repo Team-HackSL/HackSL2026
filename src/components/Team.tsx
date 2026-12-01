@@ -8,7 +8,7 @@ const TEAM = [
     name: "Santhusha J. Mudannayaka",
     role: "Co-Founder",
     placeholder: "SJ",
-    image: "/team/santhusha.png",
+    image: "/team/Santhusha.png",
     linkedIn: "https://www.linkedin.com/in/santhusha-mudannayaka/",
   },
   {
