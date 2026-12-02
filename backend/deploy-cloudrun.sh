@@ -31,8 +31,10 @@ PGDATABASE="$(getenv PGDATABASE)"
 PGUSER="$(getenv PGUSER)"
 PGPASSWORD="$(getenv PGPASSWORD)"
 BLOB_TOKEN="$(getenv BLOB_READ_WRITE_TOKEN)"
+ADMIN_SECRET="$(getenv HACKSL_ADMIN_SECRET)"
 
 [ -n "$PGHOST" ] && [ -n "$PGPASSWORD" ] || { echo "Postgres vars missing from .env.local"; exit 1; }
+[ -n "$ADMIN_SECRET" ] || { echo "HACKSL_ADMIN_SECRET missing from .env.local"; exit 1; }
 
 # Npgsql keyword connection string (Neon requires SSL).
 CONN="Host=${PGHOST};Port=5432;Database=${PGDATABASE};Username=${PGUSER};Password=${PGPASSWORD};SSL Mode=Require;Trust Server Certificate=true"
@@ -61,7 +63,7 @@ gcloud run deploy "$SERVICE" \
   --region "$REGION" \
   --allow-unauthenticated \
   --port 8080 \
-  --set-env-vars "^@@^ConnectionStrings__Postgres=${CONN}@@Jwt__Key=${JWT_KEY}@@Jwt__Issuer=hacksl-portal@@Jwt__Audience=hacksl-portal@@Storage__Provider=VercelBlob@@BLOB_READ_WRITE_TOKEN=${BLOB_TOKEN}@@Cors__Origins__0=${FRONTEND_ORIGIN}@@ASPNETCORE_ENVIRONMENT=Production"
+  --set-env-vars "^@@^ConnectionStrings__Postgres=${CONN}@@Jwt__Key=${JWT_KEY}@@Jwt__Issuer=hacksl-portal@@Jwt__Audience=hacksl-portal@@Admin__Secret=${ADMIN_SECRET}@@Storage__Provider=VercelBlob@@BLOB_READ_WRITE_TOKEN=${BLOB_TOKEN}@@Cors__Origins__0=${FRONTEND_ORIGIN}@@ASPNETCORE_ENVIRONMENT=Production"
 
 URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')"
 echo
