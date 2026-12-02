@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { put } from "@vercel/blob";
-import { verifySessionToken, getSessionCookieName } from "@/lib/auth";
+import {
+  verifySessionToken,
+  getSessionCookieName,
+  verifyAdminBearerAuthorization,
+} from "@/lib/auth";
 
 function isAuthenticated(request: NextRequest): boolean {
   const sessionToken = request.cookies.get(getSessionCookieName())?.value;
   if (sessionToken && verifySessionToken(sessionToken)) return true;
-  const authHeader = request.headers.get("authorization");
-  const adminSecret = process.env.HACKSL_ADMIN_SECRET || "hacksl-admin-2025";
-  if (authHeader && authHeader === `Bearer ${adminSecret}`) return true;
-  return false;
+  return verifyAdminBearerAuthorization(request.headers.get("authorization"));
 }
 
 export async function POST(request: NextRequest) {

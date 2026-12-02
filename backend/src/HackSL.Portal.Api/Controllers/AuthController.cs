@@ -4,6 +4,7 @@ using HackSL.Portal.Api.Models;
 using HackSL.Portal.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace HackSL.Portal.Api.Controllers;
 
@@ -58,7 +59,20 @@ public class AuthController : ControllerBase
         };
 
         _db.Users.Add(user);
-        await _db.SaveChangesAsync(ct);
+        try
+        {
+            await _db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: "IX_Users_Email",
+        })
+        {
+            // A concurrent signup can pass the pre-check; map the unique index race
+            // to the same conflict response as an ordinary duplicate email.
+            return Conflict(new { error = "An account with this email already exists." });
+        }
 
         var (token, expiresAt) = _tokens.CreateToken(user);
         return Ok(new AuthResponse { Token = token, ExpiresAt = expiresAt, Profile = user.ToResponse() });

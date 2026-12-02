@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifySessionToken, getSessionCookieName } from "@/lib/auth";
+import {
+  verifySessionToken,
+  getSessionCookieName,
+  getAdminSecret,
+  verifyAdminBearerAuthorization,
+} from "@/lib/auth";
 
 const PORTAL_API = process.env.PORTAL_API_URL || "http://localhost:5080";
-const ADMIN_SECRET = process.env.HACKSL_ADMIN_SECRET || "hacksl-admin-2025";
 
 function isAuthenticated(request: NextRequest): boolean {
   const sessionToken = request.cookies.get(getSessionCookieName())?.value;
   if (sessionToken && verifySessionToken(sessionToken)) return true;
-  const authHeader = request.headers.get("authorization");
-  if (authHeader && authHeader === `Bearer ${ADMIN_SECRET}`) return true;
-  return false;
+  return verifyAdminBearerAuthorization(request.headers.get("authorization"));
 }
 
 // Remove a member by user id (proxied to the .NET portal API).
@@ -21,11 +23,16 @@ export async function DELETE(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  const adminSecret = getAdminSecret();
+  if (!adminSecret) {
+    return NextResponse.json({ error: "Admin authentication is not configured" }, { status: 503 });
+  }
+
   const { id } = await params;
   try {
     const res = await fetch(`${PORTAL_API}/api/admin/members/${encodeURIComponent(id)}`, {
       method: "DELETE",
-      headers: { "X-Admin-Secret": ADMIN_SECRET },
+      headers: { "X-Admin-Secret": adminSecret },
     });
     if (res.ok) return new NextResponse(null, { status: 204 });
     const data = await res.json().catch(() => ({ error: "Delete failed" }));

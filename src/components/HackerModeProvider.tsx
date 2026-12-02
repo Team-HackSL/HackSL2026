@@ -1,6 +1,50 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+
+const STORAGE_KEY = "hackerMode";
+const CHANGE_EVENT = "hacksl-hacker-mode-change";
+let currentHackerMode: boolean | undefined;
+
+function getHackerModeSnapshot(): boolean {
+  if (currentHackerMode !== undefined) return currentHackerMode;
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+
+function getServerHackerModeSnapshot(): boolean {
+  return true;
+}
+
+function subscribeToHackerMode(onChange: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      currentHackerMode = undefined;
+      onChange();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
+}
+
+function toggleHackerMode(): void {
+  const next = !getHackerModeSnapshot();
+  currentHackerMode = next;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
+  } catch {
+    // Keep the current-page toggle working when browser storage is unavailable.
+  }
+  document.documentElement.setAttribute("data-hacker", next ? "on" : "off");
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
 
 const HackerModeContext = createContext<{
   hacker: boolean;
@@ -18,29 +62,20 @@ export function useHackerMode() {
  * When off, the regular light/dark theme is in effect.
  */
 export function HackerModeProvider({ children }: { children: React.ReactNode }) {
-  // Hacker mode is the DEFAULT; users opt out and the choice is persisted.
-  // Initial value matches the server render to avoid a hydration mismatch.
-  const [hacker, setHacker] = useState(true);
+  const hacker = useSyncExternalStore(
+    subscribeToHackerMode,
+    getHackerModeSnapshot,
+    getServerHackerModeSnapshot
+  );
 
   useEffect(() => {
-    // The inline script in layout.tsx has already applied the attribute
-    // pre-paint; here we sync React state to it (default on unless saved off).
-    const on = localStorage.getItem("hackerMode") !== "off";
-    setHacker(on);
-    document.documentElement.setAttribute("data-hacker", on ? "on" : "off");
-  }, []);
+    document.documentElement.setAttribute("data-hacker", hacker ? "on" : "off");
+  }, [hacker]);
 
-  const toggle = () => {
-    setHacker((prev) => {
-      const next = !prev;
-      localStorage.setItem("hackerMode", next ? "on" : "off");
-      document.documentElement.setAttribute("data-hacker", next ? "on" : "off");
-      return next;
-    });
-  };
+  const value = useMemo(() => ({ hacker, toggle: toggleHackerMode }), [hacker]);
 
   return (
-    <HackerModeContext.Provider value={{ hacker, toggle }}>
+    <HackerModeContext.Provider value={value}>
       {children}
     </HackerModeContext.Provider>
   );

@@ -5,6 +5,7 @@ import { ensureHackathonsTable } from "@/lib/db";
 import {
   verifySessionToken,
   getSessionCookieName,
+  verifyAdminBearerAuthorization,
 } from "@/lib/auth";
 
 function authFailed(): NextResponse {
@@ -18,12 +19,7 @@ function isAuthenticated(request: NextRequest): boolean {
     return true;
   }
   // Legacy Bearer token
-  const authHeader = request.headers.get("authorization");
-  const adminSecret = process.env.HACKSL_ADMIN_SECRET || "hacksl-admin-2025";
-  if (authHeader && authHeader === `Bearer ${adminSecret}`) {
-    return true;
-  }
-  return false;
+  return verifyAdminBearerAuthorization(request.headers.get("authorization"));
 }
 
 export async function POST(request: NextRequest) {
@@ -70,7 +66,7 @@ export async function POST(request: NextRequest) {
         ${validated.location},
         ${validated.registrationUrl},
         ${validated.organizer},
-        ${validated.tags as any},
+        ARRAY(SELECT jsonb_array_elements_text(${JSON.stringify(validated.tags)}::jsonb)),
         ${validated.image ?? null},
         ${validated.mode ?? null},
         ${validated.status ?? null},

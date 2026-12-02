@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { sql } from "@vercel/postgres";
 import type { BlogPost } from "@/lib/blog-types";
 import { ensureBlogsTable } from "@/lib/db";
-import { verifySessionToken, getSessionCookieName } from "@/lib/auth";
+import {
+  verifySessionToken,
+  getSessionCookieName,
+  verifyAdminBearerAuthorization,
+} from "@/lib/auth";
 
 function authFailed(): NextResponse {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -13,12 +17,7 @@ function isAuthenticated(request: NextRequest): boolean {
   if (sessionToken && verifySessionToken(sessionToken)) {
     return true;
   }
-  const authHeader = request.headers.get("authorization");
-  const adminSecret = process.env.HACKSL_ADMIN_SECRET || "hacksl-admin-2025";
-  if (authHeader && authHeader === `Bearer ${adminSecret}`) {
-    return true;
-  }
-  return false;
+  return verifyAdminBearerAuthorization(request.headers.get("authorization"));
 }
 
 export async function POST(request: NextRequest) {

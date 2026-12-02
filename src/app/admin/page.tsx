@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { BlogPost } from "@/lib/blog-types";
 import { BLOG_TYPES } from "@/lib/blog-types";
 import type { Hackathon } from "@/lib/hackathon-types";
@@ -1305,9 +1306,9 @@ export default function AdminPage() {
         )}
 
         <p className="mt-8 text-sm text-[var(--muted)]">
-          <a href="/" className="text-[var(--foreground)] hover:underline">
+          <Link href="/" className="text-[var(--foreground)] hover:underline">
             ← Back to Home
-          </a>
+          </Link>
         </p>
       </div>
     </div>

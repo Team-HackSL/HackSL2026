@@ -2,47 +2,56 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { HackerModeToggle } from "./HackerModeToggle";
 import { useHackerMode } from "./HackerModeProvider";
 
+function NavLinks({
+  className = "",
+  onNavigate,
+}: {
+  className?: string;
+  onNavigate: () => void;
+}) {
+  return (
+    <div className={className}>
+      <Link
+        href="/#hackathons"
+        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
+        onClick={onNavigate}
+      >
+        Hackathons
+      </Link>
+      <Link
+        href="/#blog"
+        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
+        onClick={onNavigate}
+      >
+        Blog
+      </Link>
+      <Link
+        href="/#community"
+        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
+        onClick={onNavigate}
+      >
+        Community
+      </Link>
+      <Link
+        href="/#about"
+        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
+        onClick={onNavigate}
+      >
+        About
+      </Link>
+    </div>
+  );
+}
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const { hacker } = useHackerMode();
-
-  const NavLinks = ({ className = "" }: { className?: string }) => (
-    <div className={className}>
-      <a
-        href="/#hackathons"
-        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
-        onClick={() => setIsOpen(false)}
-      >
-        Hackathons
-      </a>
-      <a
-        href="/#blog"
-        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
-        onClick={() => setIsOpen(false)}
-      >
-        Blog
-      </a>
-      <a
-        href="/#community"
-        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
-        onClick={() => setIsOpen(false)}
-      >
-        Community
-      </a>
-      <a
-        href="/#about"
-        className="text-sm font-medium text-white/80 transition-colors duration-200 hover:text-white"
-        onClick={() => setIsOpen(false)}
-      >
-        About
-      </a>
-    </div>
-  );
+  const closeMenu = useCallback(() => setIsOpen(false), []);
 
   const headerClass = hacker
     ? "border-[#00ff66]/20 bg-[#05080a]/90"
@@ -69,7 +78,7 @@ export function Header() {
 
         {/* Desktop nav */}
         <div className="hidden items-center gap-6 md:flex">
-          <NavLinks className="flex items-center gap-6" />
+          <NavLinks className="flex items-center gap-6" onNavigate={closeMenu} />
           {!hacker && <ThemeToggle />}
         </div>
 
@@ -114,7 +123,7 @@ export function Header() {
           }`}
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
-            <NavLinks className="flex flex-col items-start gap-3 pb-3" />
+            <NavLinks className="flex flex-col items-start gap-3 pb-3" onNavigate={closeMenu} />
           </div>
         </div>
       )}

@@ -31,10 +31,9 @@ public class AdminController : ControllerBase
     private bool IsAdmin()
     {
         var expected = _config["Admin:Secret"]
-            ?? Environment.GetEnvironmentVariable("HACKSL_ADMIN_SECRET")
-            ?? "hacksl-admin-2025";
+            ?? Environment.GetEnvironmentVariable("HACKSL_ADMIN_SECRET");
         var provided = Request.Headers["X-Admin-Secret"].FirstOrDefault();
-        if (string.IsNullOrEmpty(provided)) return false;
+        if (string.IsNullOrWhiteSpace(expected) || string.IsNullOrEmpty(provided)) return false;
         return CryptographicOperations.FixedTimeEquals(
             Encoding.UTF8.GetBytes(provided), Encoding.UTF8.GetBytes(expected));
     }
