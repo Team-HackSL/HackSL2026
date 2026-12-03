@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getBlogs } from "@/lib/blogs";
-import { BlogCard, getUniqueBlogCovers } from "./BlogCard";
+import { getUniqueBlogCovers } from "@/lib/blog-covers";
+import { BlogCard } from "./BlogCard";
 
 const HOME_LIMIT = 9;
 

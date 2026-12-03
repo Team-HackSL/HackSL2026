@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { BlogPost } from "@/lib/blog-types";
-import { BlogCard, getUniqueBlogCovers } from "./BlogCard";
+import { getUniqueBlogCovers } from "@/lib/blog-covers";
+import { BlogCard } from "./BlogCard";
 
 type SortOrder = "newest" | "oldest";
 
