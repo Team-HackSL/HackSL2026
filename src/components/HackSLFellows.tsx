@@ -1,8 +1,8 @@
 const PERKS = [
-  { icon: "🎓", text: "University ambassador badge" },
-  { icon: "🌐", text: "Exclusive hackathon access" },
-  { icon: "🤝", text: "Network with 25+ universities" },
-  { icon: "📣", text: "Help grow the community" },
+  { text: "University ambassador badge" },
+  { text: "Exclusive hackathon access" },
+  { text: "Network with 25+ universities" },
+  { text: "Help grow the community" },
 ];
 
 export function HackSLFellows() {
@@ -31,7 +31,7 @@ export function HackSLFellows() {
               key={perk.text}
               className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 text-center"
             >
-              <span className="text-2xl">{perk.icon}</span>
+              <span className="h-1 w-10 rounded-full bg-[var(--accent)]" aria-hidden="true" />
               <p className="text-sm font-medium text-[var(--foreground)]">
                 {perk.text}
               </p>

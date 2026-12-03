@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -16,22 +17,18 @@ export const metadata: Metadata = {
 
 const RESPONSIBILITIES = [
   {
-    icon: "📣",
     title: "Champion HackSL on campus",
     text: "Be the face of HackSL at your university - share opportunities, post hackathons, and rally fellow students to build.",
   },
   {
-    icon: "🎤",
     title: "Host events & workshops",
     text: "Organize info sessions, mini-hackathons, and workshops with support and resources from the HackSL team.",
   },
   {
-    icon: "🤝",
     title: "Grow the community",
     text: "Recruit participants, connect clubs and societies, and bring more builders into the national network.",
   },
   {
-    icon: "💡",
     title: "Share student voices",
     text: "Surface what students on your campus need, and feed ideas back to help shape future HackSL programs.",
   },
@@ -39,32 +36,26 @@ const RESPONSIBILITIES = [
 
 const PERKS = [
   {
-    icon: "🎓",
     title: "Official ambassador status",
     text: "An official HackSL Fellow badge and certificate to showcase on LinkedIn and your résumé.",
   },
   {
-    icon: "🌐",
     title: "Exclusive access",
     text: "Early and priority access to hackathons, partner events, and opportunities across the network.",
   },
   {
-    icon: "🏫",
     title: "25+ university network",
     text: "Connect with ambassadors and student leaders from universities across Sri Lanka.",
   },
   {
-    icon: "🚀",
     title: "Real leadership experience",
     text: "Build event management, community, and leadership skills that employers actually value.",
   },
   {
-    icon: "🎁",
     title: "Perks & swag",
     text: "Exclusive HackSL merch, partner perks, and recognition for top-performing Fellows.",
   },
   {
-    icon: "🤝",
     title: "Mentorship",
     text: "Direct guidance from the HackSL core team and the wider community of organizers.",
   },
@@ -147,6 +138,25 @@ export default function FellowsPage() {
           </div>
         </section>
 
+        <section className="bg-[var(--background)] py-12">
+          <div className="mx-auto grid max-w-5xl gap-6 px-6 md:grid-cols-[1.2fr_1fr] md:items-center">
+            <div className="relative h-64 overflow-hidden rounded-3xl sm:h-80">
+              <Image
+                src="/team/kavindu.jpeg"
+                alt="HackSL co-founder connecting with the technology community"
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover object-center"
+              />
+            </div>
+            <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">A community of builders</p>
+              <h2 className="mt-3 text-2xl font-bold text-[var(--foreground)]">Lead with people, ideas, and real opportunities.</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">Fellows help students meet collaborators, discover events, and turn their campus communities into places where new ideas can grow.</p>
+            </div>
+          </div>
+        </section>
+
         {/* What is it */}
         <section className="bg-[var(--background)] py-24">
           <div className="mx-auto max-w-3xl px-6 text-center">
@@ -190,7 +200,7 @@ export default function FellowsPage() {
                   key={item.title}
                   className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-7"
                 >
-                  <span className="text-3xl">{item.icon}</span>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)]/10 text-sm font-semibold text-[var(--accent)]">{String(RESPONSIBILITIES.indexOf(item) + 1).padStart(2, "0")}</span>
                   <h3 className="mt-4 text-lg font-semibold text-[var(--foreground)]">
                     {item.title}
                   </h3>
@@ -220,7 +230,7 @@ export default function FellowsPage() {
                   key={perk.title}
                   className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <span className="text-3xl">{perk.icon}</span>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)]/10 text-sm font-semibold text-[var(--accent)]">{String(PERKS.indexOf(perk) + 1).padStart(2, "0")}</span>
                   <h3 className="mt-4 text-lg font-semibold text-[var(--foreground)]">
                     {perk.title}
                   </h3>

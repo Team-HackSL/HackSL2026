@@ -198,7 +198,7 @@ export default function MatchesPage() {
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6 shadow-sm">
             <div className="flex items-center gap-4">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--surface)] text-2xl">
-                🙈
+                <span className="h-3 w-3 rounded-full border-2 border-[var(--muted)]" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <h2 className="text-lg font-bold text-[var(--foreground)]">Anonymous member</h2>
@@ -265,7 +265,7 @@ export default function MatchesPage() {
               aria-label="Like"
               title="Like (→)"
             >
-              ♥
+              Like
             </button>
           </div>
         </div>
@@ -314,7 +314,6 @@ export default function MatchesPage() {
             className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6 text-center shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="text-3xl">🎉</p>
             <h3 className="mt-2 text-xl font-bold text-[var(--foreground)]">It&apos;s a match!</h3>
             <p className="mt-1 text-sm text-[var(--muted)]">
               You and {matchPopup.fullName} both want to team up.
