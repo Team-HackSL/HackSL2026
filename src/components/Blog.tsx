@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { getBlogs } from "@/lib/blogs";
-import { BlogCard } from "./BlogCard";
+import { BlogCard, getUniqueBlogCovers } from "./BlogCard";
 
 const HOME_LIMIT = 9;
 
 export async function Blog() {
   const allPosts = await getBlogs();
   const posts = allPosts.slice(0, HOME_LIMIT);
+  const covers = getUniqueBlogCovers(posts);
   const hasMore = allPosts.length > HOME_LIMIT;
 
   return (
@@ -26,7 +27,7 @@ export async function Blog() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <BlogCard key={post.id} post={post} />
+            <BlogCard key={post.id} post={post} coverImage={covers.get(post.id) ?? null} />
           ))}
         </div>
 

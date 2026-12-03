@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { BlogPost } from "@/lib/blog-types";
-import { BlogCard } from "./BlogCard";
+import { BlogCard, getUniqueBlogCovers } from "./BlogCard";
 
 type SortOrder = "newest" | "oldest";
 
@@ -30,6 +30,8 @@ export function BlogListing({ posts }: { posts: BlogPost[] }) {
       return sort === "newest" ? -diff : diff;
     });
   }, [posts, type, sort]);
+
+  const covers = useMemo(() => getUniqueBlogCovers(visible), [visible]);
 
   return (
     <div>
@@ -82,8 +84,8 @@ export function BlogListing({ posts }: { posts: BlogPost[] }) {
 
       {visible.length > 0 ? (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((post) => (
-            <BlogCard key={post.id} post={post} />
+            {visible.map((post) => (
+              <BlogCard key={post.id} post={post} coverImage={covers.get(post.id) ?? null} />
           ))}
         </div>
       ) : (

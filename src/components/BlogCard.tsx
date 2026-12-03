@@ -19,9 +19,38 @@ const blogCoverImages: Record<string, string> = {
   "the-rise-of-the-sri-lankan-hackathon-scene": "/blog/conference-audience.jpg",
 };
 
+/** Select each cover at most once within a rendered group of cards. */
+export function getUniqueBlogCovers(posts: BlogPost[]) {
+  const seen = new Set<string>();
+  const covers = new Map<string, string | null>();
+
+  for (const post of posts) {
+    const image = post.image || blogCoverImages[post.slug];
+    const normalizedImage = image?.split(/[?#]/, 1)[0].toLowerCase();
+
+    if (!image || !normalizedImage || seen.has(normalizedImage)) {
+      covers.set(post.id, null);
+      continue;
+    }
+
+    seen.add(normalizedImage);
+    covers.set(post.id, image);
+  }
+
+  return covers;
+}
+
 /** A single blog post card, shared by the home section and the blog listing. */
-export function BlogCard({ post }: { post: BlogPost }) {
-  const coverImage = post.image || blogCoverImages[post.slug];
+export function BlogCard({
+  post,
+  coverImage,
+}: {
+  post: BlogPost;
+  coverImage?: string | null;
+}) {
+  const selectedCover = coverImage === undefined
+    ? post.image || blogCoverImages[post.slug]
+    : coverImage;
 
   return (
     <Link
@@ -30,11 +59,11 @@ export function BlogCard({ post }: { post: BlogPost }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="relative h-40 w-full overflow-hidden">
-        {coverImage ? (
+        {selectedCover ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={coverImage}
+              src={selectedCover}
               alt={post.title}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
