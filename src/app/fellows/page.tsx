@@ -142,8 +142,8 @@ export default function FellowsPage() {
           <div className="mx-auto grid max-w-5xl gap-6 px-6 md:grid-cols-[1.2fr_1fr] md:items-center">
             <div className="relative h-64 overflow-hidden rounded-3xl sm:h-80">
               <Image
-                src="/team/kavindu.jpeg"
-                alt="HackSL co-founder connecting with the technology community"
+                src="/sections/fellows-community.jpg"
+                alt="University students meeting and connecting at a campus event"
                 fill
                 sizes="(max-width: 768px) 100vw, 600px"
                 className="object-cover object-center"

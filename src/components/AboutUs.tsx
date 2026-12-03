@@ -34,8 +34,8 @@ export function AboutUs() {
 
         <div className="relative mt-10 h-64 overflow-hidden rounded-3xl sm:h-80">
           <Image
-            src="/team/Santhusha.png"
-            alt="HackSL co-founder working with the Sri Lankan tech community"
+            src="/sections/about-community.jpg"
+            alt="University students studying and working together in a shared space"
             fill
             sizes="(max-width: 768px) 100vw, 960px"
             className="object-cover object-center"
